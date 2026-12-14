@@ -3,20 +3,23 @@ import subprocess
 import re
 
 
-def run_adb(*args):
+def run_adb(*args, timeout=20):
     """Execute an ADB command and return its output."""
 
     result = subprocess.run(
         ["adb", *args],
         capture_output=True,
         text=True,
-        timeout=20
+        timeout=timeout
     )
 
     if result.returncode != 0:
-        raise RuntimeError(result.stderr.strip() or "ADB command failed")
+        raise RuntimeError(
+            result.stderr.strip() or "ADB command failed"
+        )
 
     return result.stdout
+
 
 
 def get_connected_devices():
@@ -155,7 +158,12 @@ def install_sample_app():
     if not apk_path.is_file():
         raise FileNotFoundError(f"APK not found: {apk_path}")
 
-    output = run_adb("install", "-r", str(apk_path))
+    output = run_adb(
+    "install",
+    "-r",
+    str(apk_path),
+    timeout=90
+)
 
     if "Success" not in output:
         raise RuntimeError("Sample app installation failed")
