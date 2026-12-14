@@ -1,246 +1,149 @@
-\# Android Device Health Test Suite
 
+# Android Device Health Test Suite
 
+![CI](https://github.com/lavkush2336/-android-device-health-suite/actions/workflows/ci.yml/badge.svg)
 
-A Python-based Android automation project using Android Debug Bridge (ADB) and pytest to perform basic device health checks and application launch validation on a physical Android device.
+A Python-based Android automation and device health monitoring project using Android Debug Bridge (ADB) and pytest. The project performs device connectivity checks, battery validation, application launch testing, crash detection, and basic performance monitoring on a physical Android device.
 
+## Tech Stack
 
+- Python 3.13
+- Android Debug Bridge (ADB)
+- Pytest
+- pytest-html
+- GitHub Actions
+- Python subprocess and regular expressions
 
-\## Project Overview
+## Features
 
+- **Device Connectivity:** Verify Android device connection using ADB.
+- **Battery Monitoring:** Retrieve and validate battery percentage.
+- **Application Testing:** Verify Android Settings installation and launch.
+- **Crash Detection:** Inspect Android crash logs for common crash signatures.
+- **Mock Testing:** Validate crash detection using simulated crash and normal log data.
+- **Performance Monitoring:** Measure Settings launch timing using ADB.
+- **Memory Monitoring:** Retrieve application memory consumption using PSS.
+- **HTML Reporting:** Generate browser-readable pytest reports.
+- **Continuous Integration:** Run automated unit tests through GitHub Actions.
 
-
-This project automates basic Android testing through ADB commands executed using Python.
-
-
-
-It connects to an Android device over USB, collects device information, checks battery status, verifies application installation, and tests application launching.
-
-
-
-\## Tech Stack
-
-
-
-\- Python 3.13
-
-\- Android Debug Bridge (ADB)
-
-\- Pytest
-
-\- Subprocess
-
-\- Regular Expressions
-
-\- pytest-html
-
-
-
-\## Features
-
-
-
-\- Android device connectivity verification
-
-\- Battery percentage extraction and validation
-
-\- Battery status checks
-
-\- Android system application installation verification
-
-\- Automated Android Settings launch test
-
-\- HTML test report generation
-
-
-
-\## Project Structure
-
-
+## Project Structure
 
 ```text
-
 android-device-health-suite/
-
+├── .github/
+│   └── workflows/
+│       └── ci.yml
 ├── src/
-
-│   └── adb\_utils.py
-
+│   └── adb_utils.py
 ├── tests/
-
-│   ├── test\_device.py
-
-│   ├── test\_battery.py
-
-│   └── test\_app.py
-
+│   ├── test_device.py
+│   ├── test_battery.py
+│   ├── test_app.py
+│   ├── test_crash_detection.py
+│   └── test_performance.py
 ├── requirements.txt
-
 ├── pytest.ini
-
 ├── .gitignore
-
 └── README.md
-
 ```
 
+## Prerequisites
 
+- Windows 10/11
+- Python 3.13
+- Android SDK Platform-Tools
+- Physical Android device
+- USB Debugging enabled
+- USB data cable
 
-\## Prerequisites
-
-
-
-\- Windows 10/11
-
-\- Python 3.10+
-
-\- Android SDK Platform-Tools
-
-\- Android phone with USB Debugging enabled
-
-\- USB data cable
-
-
-
-\## Installation
-
-
+## Setup
 
 Clone the repository:
 
-
-
 ```bash
-
-git clone YOUR\_GITHUB\_REPOSITORY\_URL
-
-cd android-device-health-suite
-
+git clone https://github.com/lavkush2336/-android-device-health-suite.git
+cd -android-device-health-suite
 ```
 
-
-
-Create and activate a virtual environment:
-
-
+Create a virtual environment:
 
 ```bash
-
 python -m venv venv
-
-venv\\Scripts\\activate
-
+venv\Scripts\activate
 ```
-
-
 
 Install dependencies:
 
-
-
 ```bash
-
 pip install -r requirements.txt
-
 ```
 
+Ensure the Android Platform-Tools directory is available in PATH.
 
-
-Make sure ADB is available in your PATH.
-
-
-
-Verify the Android connection:
-
-
+Verify the connected Android device:
 
 ```bash
-
 adb devices
-
 ```
 
+## Running Tests
 
-
-\## Running Tests
-
-
-
-Execute all automated tests:
-
-
+Run the complete device-connected test suite:
 
 ```bash
-
 python -m pytest -v -s
-
 ```
 
+This runs all 10 tests and requires a connected Android device with ADB access.
 
+Run crash detection unit tests independently:
+
+```bash
+python -m pytest tests/test_crash_detection.py -v
+```
 
 Generate an HTML report:
 
-
-
 ```bash
-
 python -m pytest -v --html=report.html --self-contained-html
-
 ```
-
-
 
 Open the report:
 
-
-
 ```bash
-
 start report.html
-
 ```
 
+## Test Coverage
 
-
-\## Test Coverage
-
-
-
-| Test Module | Validation |
-
+| Test Module | Purpose |
 |---|---|
+| test_device.py | Device connectivity |
+| test_battery.py | Battery validation |
+| test_app.py | Settings installation, launch and crash check |
+| test_crash_detection.py | Mocked crash and clean-log validation |
+| test_performance.py | Launch timing and memory measurement |
 
-| test\_device.py | Android device connectivity |
+## Continuous Integration
 
-| test\_battery.py | Battery percentage and validity |
+GitHub Actions automatically runs the mocked crash-detection unit tests on pushes and pull requests targeting the main branch.
 
-| test\_app.py | Settings installation and launch |
+Physical-device tests are executed locally because the GitHub-hosted runner does not have access to the connected Android phone.
 
+## Current Validation
 
+- 10 local pytest tests implemented.
+- 2 crash-detection unit tests executed in GitHub Actions.
+- Performance measurements collected from a physical Android device.
+- Successful GitHub Actions workflow execution.
 
-\## Future Improvements
+## Future Improvements
 
+- Automated APK installation and testing.
+- Screenshot capture on test failure.
+- Broader crash and ANR monitoring.
+- Automated performance trend analysis.
 
+## Author
 
-\- APK installation automation
-
-\- Android Logcat crash detection
-
-\- Application launch time measurement
-
-\- Memory and battery monitoring
-
-\- Screenshot capture on test failure
-
-\- GitHub Actions integration
-
-
-
-\## Author
-
-
-
-Developed as a hands-on project to explore Android automation, Python scripting, ADB and software testing.
-
-
-
+Developed as a hands-on project in Android automation, Python scripting, software testing and continuous integration.
