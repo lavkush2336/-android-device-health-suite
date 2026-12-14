@@ -153,13 +153,12 @@ Developed as a hands-on project in Android automation, Python scripting, softwar
 
 ### Automated Test Execution
 
-![Pytest Results](screenshots/pytest-results.png)
+![Pytest Results](screenshots/pytest-results.png.png)
 
 ### GitHub Actions CI Pipeline
 
-![GitHub Actions Success](screenshots/github-actions.png)
+![GitHub Actions Success](screenshots/github-actions.png.png)
 
 ### Performance Monitoring
 
-![Performance Test Results](screenshots/performance-results.png)
-
+![Performance Test Results](screenshots/performance-results.png.png)
