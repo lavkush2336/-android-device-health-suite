@@ -147,3 +147,19 @@ Physical-device tests are executed locally because the GitHub-hosted runner does
 ## Author
 
 Developed as a hands-on project in Android automation, Python scripting, software testing and continuous integration.
+
+
+## Project Screenshots
+
+### Automated Test Execution
+
+![Pytest Results](screenshots/pytest-results.png)
+
+### GitHub Actions CI Pipeline
+
+![GitHub Actions Success](screenshots/github-actions.png)
+
+### Performance Monitoring
+
+![Performance Test Results](screenshots/performance-results.png)
+
