@@ -1,4 +1,4 @@
-
+from pathlib import Path
 import subprocess
 import re
 
@@ -138,3 +138,99 @@ def get_settings_memory_pss_kb():
         raise ValueError("PSS memory information not found")
 
     return int(match.group(1).replace(",", ""))
+
+
+SAMPLE_APP_PACKAGE = "com.swaglabsmobileapp"
+
+
+def install_sample_app():
+    """Install the sample APK on the connected Android device."""
+
+    apk_path = (
+        Path(__file__).resolve().parent.parent
+        / "sample-apps"
+        / "sample-app.apk"
+    )
+
+    if not apk_path.is_file():
+        raise FileNotFoundError(f"APK not found: {apk_path}")
+
+    output = run_adb("install", "-r", str(apk_path))
+
+    if "Success" not in output:
+        raise RuntimeError("Sample app installation failed")
+
+    return output
+
+
+
+def is_sample_app_installed():
+    """Verify whether the sample application is installed."""
+
+    output = run_adb(
+        "shell",
+        "pm",
+        "list",
+        "packages",
+        SAMPLE_APP_PACKAGE
+    )
+
+    expected_package = f"package:{SAMPLE_APP_PACKAGE}"
+
+    return expected_package in output.splitlines()
+
+
+def launch_sample_app():
+    """Launch the sample application using Android Monkey."""
+
+    output = run_adb(
+        "shell", "monkey",
+        "-p", SAMPLE_APP_PACKAGE,
+        "1"
+    )
+
+    if "Events injected: 1" not in output:
+        raise RuntimeError("Sample application launch failed")
+
+    activity_output = run_adb(
+        "shell", "dumpsys", "activity", "activities"
+    )
+
+    if SAMPLE_APP_PACKAGE not in activity_output:
+        raise RuntimeError("Sample app is not visible as the active app")
+
+    return output
+
+
+def uninstall_sample_app():
+    """Uninstall the sample application."""
+
+    return run_adb("uninstall", SAMPLE_APP_PACKAGE)
+
+
+
+def run_monkey_stress_test(
+    event_count=50,
+    seed=12345,
+    throttle_ms=200
+):
+    """Run a controlled Monkey test on the sample application."""
+
+    if event_count <= 0:
+        raise ValueError("Event count must be positive")
+
+    if throttle_ms < 0:
+        raise ValueError("Throttle cannot be negative")
+
+    if not is_sample_app_installed():
+        raise RuntimeError("Sample application is not installed")
+
+    return run_adb(
+        "shell",
+        "monkey",
+        "-p", SAMPLE_APP_PACKAGE,
+        "-s", str(seed),
+        "--throttle", str(throttle_ms),
+        "-v",
+        str(event_count)
+    )

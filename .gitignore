@@ -2,3 +2,6 @@ venv/
 __pycache__/
 .pytest_cache/
 *.pyc
+sample-apps/*.apk
+sample-apps/crash-evidence.txt
+report.html
